@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EL EXPEDIENTE — Barbería Clasificada · Cali</title>
+<link rel="stylesheet" href="expediente.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@300;400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- TYPEWRITER CANVAS BG -->
+<canvas id="bgCanvas" class="bg-canvas"></canvas>
+<div class="manila-grain"></div>
+
+<!-- ACCESS SCREEN LOADER -->
+<div id="accessScreen">
+  <div class="access-wrap">
+    <div class="access-header">AGENCIA DE TRANSFORMACIÓN CAPILAR<br/><span>DIVISIÓN CALI — OPERACIONES ENCUBIERTAS</span></div>
+    <div class="access-terminal" id="accessTerminal"></div>
+    <div class="access-bar-wrap">
+      <div class="ab-label">NIVEL DE CLASIFICACIÓN</div>
+      <div class="ab-track"><div class="ab-fill" id="abFill"></div></div>
+      <div class="ab-level" id="abLevel">ACCESO DENEGADO</div>
+    </div>
+    <div class="access-stamp-big" id="accessStampBig">████████</div>
+    <div class="access-granted" id="accessGranted" style="display:none">
+      <div class="ag-title">ACCESO CONCEDIDO</div>
+      <div class="ag-sub">BIENVENIDO AL EXPEDIENTE</div>
+      <button class="ag-btn" onclick="enterExp()">▶ ABRIR EXPEDIENTE</button>
+    </div>
+  </div>
+</div>
+
+<!-- CROSSHAIR CURSOR -->
+<div class="cursor-cross" id="cursorCross">
+  <div class="cc-h"></div><div class="cc-v"></div><div class="cc-dot"></div>
+</div>
+
+<!-- TOP HUD -->
+<div class="exp-hud" id="expHud">
+  <div class="eh-left">
+    <span class="eh-star">★</span>
+    <div class="eh-brand">
+      <span class="eh-name">EL EXPEDIENTE</span>
+      <span class="eh-sub">AGT. CAPILAR · CALI</span>
+    </div>
+  </div>
+  <nav class="eh-nav">
+    <a href="#dossier" class="eh-link">DOSSIER</a>
+    <a href="#operaciones" class="eh-link">OPERACIONES</a>
+    <a href="#galeria" class="eh-link">GALERÍA</a>
+    <a href="#mision" class="eh-link">MISIÓN</a>
+    <a href="#intel" class="eh-link">INTEL</a>
+  </nav>
+  <div class="eh-right">
+    <div class="eh-badge"><span>CLEARANCE</span><span class="eh-level" id="ehLevel">LV.1</span></div>
+    <div class="eh-agent" id="ehAgent">AGT-????</div>
+    <button class="eh-cta" onclick="document.getElementById('mision').scrollIntoView({behavior:'smooth'})">● MISIÓN</button>
+    <button class="eh-ham" id="ehHam"><i class="fas fa-bars"></i></button>
+  </div>
+</div>
+<div class="eh-mob" id="ehMob">
+  <a href="#dossier" onclick="closeMob()">DOSSIER</a>
+  <a href="#operaciones" onclick="closeMob()">OPERACIONES</a>
+  <a href="#galeria" onclick="closeMob()">GALERÍA</a>
+  <a href="#mision" onclick="closeMob()">MISIÓN</a>
+  <a href="#intel" onclick="closeMob()">INTEL</a>
+</div>
+
+<!-- ===== DOSSIER / HERO ===== -->
+<section class="section-hero" id="dossier">
+  <div class="hero-folder">
+    <div class="folder-tabs">
+      <span class="ft active">DOSSIER PRINCIPAL</span>
+      <span class="ft">CLASIFICADO</span>
+      <span class="ft">OPS. ACTIVAS</span>
+    </div>
+    <div class="folder-content">
+      <div class="hero-ts-stamp" id="heroStamp">TOP<br/>SECRET</div>
+
+      <div class="hero-grid">
+        <!-- LEFT -->
+        <div class="hero-left">
+          <div class="hero-file-ref">EXP Nº: EXP-1987-CALI ██████ · NIVEL: TS/SCI</div>
+          <div class="hero-cls-bar"><span class="cls-dot red"></span>CLASIFICACIÓN: TOP SECRET — ESTILO OPERATIVO<span class="cls-dot red"></span></div>
+
+          <h1 class="hero-title">
+            <span class="ht-el">EL</span>
+            <span class="ht-exp">EXPEDIENTE</span>
+          </h1>
+          <div class="hero-subtitle">BARBERÍA DE OPERACIONES ENCUBIERTAS · CALI</div>
+
+          <div class="redacted-block">
+            <p>La información de este expediente es de uso exclusivo para agentes autorizados. Desde <span class="blk">████</span> transformamos identidades con precisión milimétrica en <span class="blk">██████████</span>. Cada corte es una misión <span class="blk">████████████████████████████</span> ejecutada con discreción absoluta.</p>
+            <p>Nuestros operativos de campo han completado más de <span class="blk">████████</span> transformaciones exitosas desde nuestra base en San Antonio, Cali.</p>
+          </div>
+
+          <div class="data-table">
+            <div class="dt-row"><span>AGENTES EN CAMPO:</span><strong class="dt-val" data-target="6">0</strong></div>
+            <div class="dt-row"><span>MISIONES COMPLETADAS:</span><strong class="dt-val" data-target="14800">0</strong></div>
+            <div class="dt-row"><span>AÑOS EN OPERACIÓN:</span><strong class="dt-val" data-target="37">0</strong></div>
+            <div class="dt-row"><span>TASA DE ÉXITO:</span><strong>99.8%</strong></div>
+            <div class="dt-row"><span>ESTADO ACTUAL:</span><strong class="blink-red">● OPERATIVO</strong></div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-exp" onclick="document.getElementById('operaciones').scrollIntoView({behavior:'smooth'})">VER OPERACIONES DISPONIBLES</button>
+            <button class="btn-ghost-exp" onclick="openCodeModal()">◈ GENERAR CÓDIGO AGENTE</button>
+          </div>
+
+          <div class="hero-horario">
+            <div class="hh-label">◉ HORARIO DE OPERACIONES</div>
+            <div class="hh-row"><span>Lun – Vie</span><span>8:00 AM — 8:00 PM</span></div>
+            <div class="hh-row"><span>Sábado</span><span>8:00 AM — 6:00 PM</span></div>
+            <div class="hh-row"><span>Domingo</span><span>9:00 AM — 2:00 PM</span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Mugshot + fingerprint -->
+        <div class="hero-right">
+          <div class="mugshot-wrap">
+            <div class="mugshot-title">FOTOGRAFÍA DEL SUJETO</div>
+            <div class="mugshot-frame">
+              <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" class="mugshot-svg">
+                <rect width="240" height="320" fill="#e8e0c8"/>
+                <!-- Height ruler -->
+                <rect x="0" y="0" width="18" height="320" fill="#d4c8a8"/>
+                <line x1="18" y1="0" x2="18" y2="320" stroke="#8a7a50" stroke-width="0.5"/>
+                <text x="9" y="55" text-anchor="middle" font-family="Share Tech Mono" font-size="7" fill="#5a4a30" transform="rotate(-90 9 55)">1.90</text>
+                <text x="9" y="110" text-anchor="middle" font-family="Share Tech Mono" font-size="7" fill="#5a4a30" transform="rotate(-90 9 110)">1.80</text>
+                <text x="9" y="165" text-anchor="middle" font-family="Share Tech Mono" font-size="7" fill="#5a4a30" transform="rotate(-90 9 165)">1.70</text>
+                <text x="9" y="220" text-anchor="middle" font-family="Share Tech Mono" font-size="7" fill="#5a4a30" transform="rotate(-90 9 220)">1.60</text>
+                <line x1="13" y1="55" x2="18" y2="55" stroke="#8a7a50" stroke-width="0.8"/>
+                <line x1="13" y1="110" x2="18" y2="110" stroke="#8a7a50" stroke-width="0.8"/>
+                <line x1="13" y1="165" x2="18" y2="165" stroke="#8a7a50" stroke-width="0.8"/>
+                <line x1="13" y1="220" x2="18" y2="220" stroke="#8a7a50" stroke-width="0.8"/>
+                <!-- Silhouette body -->
+                <path d="M30 320 C30 265 65 245 130 243 C195 245 210 265 210 320Z" fill="#1e1a10"/>
+                <!-- Tie -->
+                <path d="M116 243 L127 258 L130 285 L133 258 L144 243 L130 248Z" fill="#8b1a1a"/>
+                <!-- Head -->
+                <ellipse cx="130" cy="106" rx="52" ry="58" fill="#3a2e1a"/>
+                <!-- Hair -->
+                <path d="M78 92 C76 62 90 44 130 42 C170 44 184 62 182 92 C176 70 158 60 130 60 C102 60 84 70 78 92Z" fill="#1a1408"/>
+                <!-- Eyes -->
+                <ellipse cx="112" cy="96" rx="7" ry="6" fill="#1a1408"/>
+                <circle cx="113" cy="95" r="2.5" fill="#c8a030"/>
+                <ellipse cx="148" cy="96" rx="7" ry="6" fill="#1a1408"/>
+                <circle cx="149" cy="95" r="2.5" fill="#c8a030"/>
+                <!-- Nose -->
+                <path d="M127 106 L130 114 L133 106" fill="none" stroke="#5a4a2a" stroke-width="1.2"/>
+                <!-- Mouth -->
+                <path d="M120 122 Q130 129 140 122" fill="none" stroke="#5a4a2a" stroke-width="1.5"/>
+                <!-- "ANTES" stamp watermark -->
+                <text x="130" y="185" text-anchor="middle" font-family="Oswald, sans-serif" font-size="32" fill="#8b1a1a" opacity="0.18" font-weight="700" transform="rotate(-25 130 185)">ANTES</text>
+                <!-- Number strip -->
+                <rect x="18" y="305" width="222" height="15" fill="#d4c8a8"/>
+                <text x="129" y="316" text-anchor="middle" font-family="Share Tech Mono" font-size="8" fill="#5a4a30">SUJ-1987-CAL-001 · EL EXPEDIENTE</text>
+              </svg>
+            </div>
+            <!-- Fingerprint scanner -->
+            <div class="fp-scanner">
+              <svg viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg" class="fp-svg">
+                <rect width="90" height="110" fill="#e0d8c0" rx="2"/>
+                <ellipse cx="45" cy="55" rx="38" ry="48" fill="none" stroke="rgba(44,34,16,0.14)" stroke-width="2.5"/>
+                <ellipse cx="45" cy="55" rx="30" ry="38" fill="none" stroke="rgba(44,34,16,0.11)" stroke-width="2"/>
+                <ellipse cx="45" cy="55" rx="22" ry="28" fill="none" stroke="rgba(44,34,16,0.09)" stroke-width="1.8"/>
+                <ellipse cx="45" cy="55" rx="14" ry="18" fill="none" stroke="rgba(44,34,16,0.07)" stroke-width="1.5"/>
+                <ellipse cx="45" cy="55" rx="7" ry="9" fill="none" stroke="rgba(44,34,16,0.06)" stroke-width="1.2"/>
+                <circle cx="45" cy="55" r="3" fill="rgba(44,34,16,0.08)"/>
+                <rect x="0" y="0" width="90" height="6" fill="rgba(0,180,80,0.35)" id="fpScanLine">
+                  <animate attributeName="y" values="0;104;0" dur="2.5s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="0" y="0" width="90" height="110" fill="none" stroke="#8a7a50" stroke-width="1"/>
+              </svg>
+              <div class="fp-status" id="fpStatus">▶ ESCANEANDO...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom status strip -->
+      <div class="status-strip">
+        <span class="ss-item"><span class="ss-lbl">UBICACIÓN:</span> Cra 7 #18-45, San Antonio, Cali</span>
+        <span class="ss-sep">▐</span>
+        <span class="ss-item"><span class="ss-lbl">TEL:</span> +57 316 543 2109</span>
+        <span class="ss-sep">▐</span>
+        <span class="ss-item blink-red">● INSTALACIONES OPERATIVAS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT CODE MODAL -->
+<div class="modal-exp" id="codeModal">
+  <div class="me-box">
+    <div class="me-hdr"><span>◈ GENERADOR DE CÓDIGO AGENTE</span><button onclick="closeCodeModal()">✕</button></div>
+    <div class="me-body">
+      <p class="me-intro">Ingresa tu nombre para generar tu código de agente y desbloquear tu nivel de clearance.</p>
+      <input type="text" id="agentNameInp" placeholder="TU NOMBRE COMPLETO" class="exp-input" oninput="this.value=this.value.toUpperCase()"/>
+      <button class="btn-exp" style="width:100%;margin-top:10px" onclick="generateCode()">▶ GENERAR</button>
+      <div class="code-result" id="codeResult" style="display:none">
+        <div class="cr-label">CÓDIGO ASIGNADO</div>
+        <div class="cr-code" id="crCode">AGT-????</div>
+        <div class="cr-cls" id="crCls">NIVEL: RECLUTA</div>
+        <div class="cr-desc" id="crDesc"></div>
+        <button class="btn-ghost-exp" onclick="applyCode()" style="width:100%;margin-top:8px">✓ ACTIVAR CÓDIGO</button>
+      </div>
+    </div>
+  </div>
+  <div class="me-bg" onclick="closeCodeModal()"></div>
+</div>
+
+<!-- ===== OPERACIONES / SERVICIOS ===== -->
+<section class="section-manila" id="operaciones">
+  <div class="container">
+    <div class="folder-header">
+      <div class="fh-tab">CARPETA B — OPERACIONES DISPONIBLES</div>
+      <div class="fh-stamp">AUTORIZADO</div>
+    </div>
+    <div class="ops-filters" id="opsFilters"></div>
+    <div class="ops-list" id="opsList"></div>
+  </div>
+</section>
+
+<!-- ===== GALERÍA ===== -->
+<section class="section-dark-exp" id="galeria">
+  <div class="container">
+    <div class="folder-header dark">
+      <div class="fh-tab dark">CARPETA C — ARCHIVO FOTOGRÁFICO</div>
+      <div class="fh-stamp red">CLASIFICADO</div>
+    </div>
+  </div>
+  <div class="photo-strip" id="photoStrip"></div>
+  <div class="ps-controls">
+    <button class="psc-btn" onclick="gsPrev()">◄</button>
+    <div class="ps-dots" id="psDots"></div>
+    <button class="psc-btn" onclick="gsNext()">►</button>
+  </div>
+</section>
+
+<!-- ===== MISIÓN / CITA ===== -->
+<section class="section-manila" id="mision">
+  <div class="container">
+    <div class="folder-header">
+      <div class="fh-tab">CARPETA D — SOLICITUD DE MISIÓN</div>
+      <div class="fh-stamp">FORMULARIO OFICIAL</div>
+    </div>
+    <div class="mission-layout">
+      <div class="mission-form-wrap">
+        <div class="mf-header">
+          <div class="mfh-rec"><span></span> REC</div>
+          <div class="mfh-title">INFORME Nº <span id="missionNum">0001</span></div>
+          <div class="mfh-date" id="mfhDate"></div>
+        </div>
+
+        <!-- Step I: Operative -->
+        <div class="mission-step active" id="ms1">
+          <div class="ms-title">§ I — OPERATIVO ASIGNADO</div>
+          <div class="op-pick-grid" id="opPickGrid"></div>
+        </div>
+        <!-- Step II: Operation type -->
+        <div class="mission-step" id="ms2">
+          <div class="ms-title">§ II — TIPO DE OPERACIÓN</div>
+          <div class="svc-pick-grid" id="svcPickGrid"></div>
+          <button class="exp-back-btn" onclick="goMs(1)">◄ ANTERIOR</button>
+        </div>
+        <!-- Step III: Date/time -->
+        <div class="mission-step" id="ms3">
+          <div class="ms-title">§ III — FECHA Y HORA DE INFILTRACIÓN</div>
+          <input type="date" id="mDate" class="exp-input" style="margin-bottom:12px"/>
+          <div class="time-grid-exp" id="timeGridExp"><p class="exp-hint">Selecciona fecha para ver slots disponibles</p></div>
+          <button class="exp-back-btn" onclick="goMs(2)">◄ ANTERIOR</button>
+        </div>
+        <!-- Step IV: Agent data + payment -->
+        <div class="mission-step" id="ms4">
+          <div class="ms-title">§ IV — IDENTIDAD &amp; TRANSFERENCIA DE FONDOS</div>
+          <div class="mission-fields-grid">
+            <input type="text" id="mName" placeholder="NOMBRE COMPLETO" class="exp-input"/>
+            <input type="tel" id="mPhone" placeholder="TELÉFONO / WHATSAPP" class="exp-input"/>
+            <input type="email" id="mEmail" placeholder="CORREO ELECTRÓNICO" class="exp-input"/>
+            <select id="mSource" class="exp-input">
+              <option value="">¿CÓMO NOS ENCONTRÓ?</option>
+              <option>Redes sociales</option>
+              <option>Un contacto de confianza</option>
+              <option>Google</option>
+              <option>Pasé por aquí</option>
+            </select>
+            <textarea id="mNotes" placeholder="INSTRUCCIONES ESPECIALES PARA EL OPERATIVO..." class="exp-input" rows="3" style="grid-column:1/-1"></textarea>
+          </div>
+
+          <!-- PAYMENT as "Transferencia de Fondos" -->
+          <div class="funds-section">
+            <div class="fs-title">§ V — MÉTODO DE TRANSFERENCIA DE FONDOS</div>
+            <div class="funds-grid">
+              <div class="fund-opt" id="fo-cash" onclick="selectPay('cash',this)">
+                <div class="fo-indicator" id="foi-cash"></div>
+                <span class="fo-icon">💵</span>
+                <div><span class="fo-name">EFECTIVO</span><span class="fo-sub">Pago en el punto de operación</span></div>
+              </div>
+              <div class="fund-opt" id="fo-nequi" onclick="selectPay('nequi',this)">
+                <div class="fo-indicator" id="foi-nequi"></div>
+                <span class="fo-icon"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#6C0CE0"/><text x="13" y="19" text-anchor="middle" font-family="Arial Black" font-size="11" font-weight="900" fill="white">N</text></svg></span>
+                <div><span class="fo-name">NEQUI</span><span class="fo-sub">316 543 2109</span></div>
+              </div>
+              <div class="fund-opt" id="fo-daviplata" onclick="selectPay('daviplata',this)">
+                <div class="fo-indicator" id="foi-daviplata"></div>
+                <span class="fo-icon"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#E30613"/><text x="13" y="18" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="white">DV</text></svg></span>
+                <div><span class="fo-name">DAVIPLATA</span><span class="fo-sub">316 543 2109</span></div>
+              </div>
+              <div class="fund-opt" id="fo-transfer" onclick="selectPay('transfer',this)">
+                <div class="fo-indicator" id="foi-transfer"></div>
+                <span class="fo-icon">🏦</span>
+                <div><span class="fo-name">TRANSFERENCIA</span><span class="fo-sub">PSE / Bancolombia</span></div>
+              </div>
+            </div>
+            <div class="funds-copy-row" id="fundsCopyRow" style="display:none">
+              <span class="fcr-lbl" id="fcrLbl">NÚMERO:</span>
+              <span class="fcr-num">316 543 2109</span>
+              <button class="fcr-copy-btn" onclick="copyPayNum()">⎗ COPIAR</button>
+            </div>
+            <div class="funds-msg" id="fundsMsg"></div>
+          </div>
+
+          <button class="btn-exp full-exp" onclick="confirmMission()">● ENVIAR SOLICITUD DE MISIÓN</button>
+          <button class="exp-back-btn" onclick="goMs(3)">◄ ANTERIOR</button>
+        </div>
+      </div>
+
+      <!-- Intel panel -->
+      <div class="intel-sidebar">
+        <div class="is-header">📋 INTEL DE MISIÓN</div>
+        <div class="is-data">
+          <div class="isd-row"><span>OPERATIVO</span><strong id="is-op">—</strong></div>
+          <div class="isd-row"><span>OPERACIÓN</span><strong id="is-svc">—</strong></div>
+          <div class="isd-row"><span>COSTO</span><strong id="is-cost">—</strong></div>
+          <div class="isd-row"><span>DURACIÓN</span><strong id="is-dur">—</strong></div>
+          <div class="isd-row"><span>FECHA</span><strong id="is-date">—</strong></div>
+          <div class="isd-row"><span>HORA</span><strong id="is-time">—</strong></div>
+          <div class="isd-row"><span>FONDOS</span><strong id="is-pay">—</strong></div>
+          <div class="isd-row"><span>CÓD. AGT.</span><strong id="is-code">—</strong></div>
+        </div>
+        <div class="is-progress">
+          <div class="isp active" id="isp1"><span>I</span>Operativo</div>
+          <div class="isp" id="isp2"><span>II</span>Operación</div>
+          <div class="isp" id="isp3"><span>III</span>Fecha</div>
+          <div class="isp" id="isp4"><span>IV</span>Datos</div>
+        </div>
+        <div class="is-horario">
+          <div class="ish-title">◉ HORARIO</div>
+          <div class="ish-row"><span>Lun–Vie</span><span>8AM–8PM</span></div>
+          <div class="ish-row"><span>Sábado</span><span>8AM–6PM</span></div>
+          <div class="ish-row"><span>Domingo</span><span>9AM–2PM</span></div>
+        </div>
+        <div class="is-addr">📍 Cra 7 #18-45, San Antonio · Cali</div>
+        <a class="is-wa" href="https://wa.me/573165432109" target="_blank"><i class="fab fa-whatsapp"></i> Canal Seguro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION CONFIRMED -->
+<div class="modal-exp" id="missionModal">
+  <div class="me-box wide">
+    <div class="me-hdr"><span>● MISIÓN ACEPTADA — CONFIRMACIÓN OFICIAL</span><button onclick="closeMissionModal()">✕</button></div>
+    <div class="me-body">
+      <div class="mm-approved-stamp">APROBADO</div>
+      <pre class="mm-pre" id="mmPre"></pre>
+      <button class="btn-exp" onclick="closeMissionModal()">◉ ENTENDIDO — SOBRE Y FUERA</button>
+    </div>
+  </div>
+  <div class="me-bg" onclick="closeMissionModal()"></div>
+</div>
+
+<!-- ===== INTEL / ABOUT ===== -->
+<section class="section-manila" id="intel">
+  <div class="container">
+    <div class="folder-header">
+      <div class="fh-tab">CARPETA E — INTEL DE CAMPO · FUNDADORES</div>
+      <div class="fh-stamp">PERFIL CLASIFICADO</div>
+    </div>
+    <div class="about-layout">
+      <div class="about-left">
+        <div class="agents-profiles" id="agentsProfiles"></div>
+        <div class="about-contact">
+          <div class="ac-row"><i class="fas fa-map-marker-alt"></i><div><strong>PUNTO DE ENCUENTRO</strong><p>Cra 7 #18-45, San Antonio, Cali</p></div></div>
+          <div class="ac-row"><i class="fas fa-phone"></i><div><strong>LÍNEA SEGURA</strong><p>+57 316 543 2109</p></div></div>
+          <div class="ac-row"><i class="fab fa-instagram"></i><div><strong>RED SOCIAL</strong><p>@elexpedientecali</p></div></div>
+          <div class="ac-row"><i class="fab fa-whatsapp"></i><div><strong>CANAL WHATSAPP</strong><p>+57 316 543 2109</p></div></div>
+        </div>
+        <a class="btn-exp" href="https://www.google.com/maps/dir/?api=1&destination=Cra+7+18-45+San+Antonio+Cali" target="_blank"><i class="fas fa-route"></i> RUTA AL PUNTO DE ENCUENTRO</a>
+      </div>
+      <div class="about-map">
+        <div class="map-cls-overlay">LOCALIZACIÓN CLASIFICADA<br/>EXP-MAP-CAL-001</div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127500!2d-76.5225!3d3.4516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a6f0cc4bb3f1%3A0x1f0fb5e952ae6168!2sCali%2C%20Valle%20del%20Cauca!5e0!3m2!1ses!2sco!4v1680000000000" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-exp">
+  <div class="fe-inner">
+    <div class="fe-top">
+      <div class="fe-brand"><span class="fe-star">★</span><div><span class="fe-name">EL EXPEDIENTE</span><span class="fe-sub">BARBERÍA DE OPERACIONES ENCUBIERTAS · CALI</span></div></div>
+      <div class="fe-big-stamp">TOP SECRET<br/>CLASIFICADO</div>
+    </div>
+    <div class="fe-social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="fe-bottom">
+      <span>© 2024 EL EXPEDIENTE · TODOS LOS DERECHOS CLASIFICADOS</span>
+      <span>DOCUMENTO EXP-2024-CAL-∞ · DESTRUIR DESPUÉS DE LEER</span>
+    </div>
+  </div>
+</footer>
+
+<script src="expediente.js"></script>
+</body>
+</html>
